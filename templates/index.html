@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Animal Classifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 85%;
+            max-width: 900px;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .image-box img {
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none; /* 🔴 hidden until upload */
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .upload-btn {
+            background: #111;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .upload-btn input {
+            display: none;
+        }
+
+        .predict-btn {
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .result h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="header">
+        <h1>🐾 Smart Animal Classifier</h1>
+        <p>AI Powered Wildlife Recognition</p>
+    </div>
+
+    <!-- 🔵 FORM -->
+    <form method="POST" enctype="multipart/form-data">
+        <div class="content">
+
+            <!-- IMAGE PREVIEW -->
+            <div class="image-box">
+    {% if image_url %}
+        <img src="{{ url_for('static', filename=image_url) }}" style="display:block;">
+    {% else %}
+        <img id="preview" alt="Animal Image">
+    {% endif %}
+</div>
+
+
+            <!-- BUTTONS -->
+            <div class="buttons">
+                <label class="upload-btn">
+                    📁 Upload Animal Image
+                    <input type="file" name="animal_image" accept="image/*" required onchange="previewImage(event)">
+                </label>
+
+                <button type="submit" class="predict-btn">
+                    ⚡ Predict Animal
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- 🔵 RESULT SECTION -->
+    {% if animal %}
+    <div class="result">
+        <h2>{{ animal }}</h2>
+        <ul>
+            <li><b>Scientific Name:</b> {{ info.scientific_name }}</li>
+            <li><b>Diet:</b> {{ info.diet }}</li>
+            <li><b>Habitat:</b> {{ info.habitat }}</li>
+            <li><b>Classification:</b> {{ info.classification }}</li>
+            <li><b>Lifespan:</b> {{ info.lifespan }}</li>
+            <li><b>Interesting Fact:</b> {{ info.fact }}</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function previewImage(event) {
+        const img = document.getElementById("preview");
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
